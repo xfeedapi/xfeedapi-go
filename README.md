@@ -1,5 +1,9 @@
 # xfeedapi-go
 
+[![pkg.go.dev](https://pkg.go.dev/badge/github.com/xfeedapi/xfeedapi-go.svg)](https://pkg.go.dev/github.com/xfeedapi/xfeedapi-go)
+[![Go CI](https://github.com/xfeedapi/xfeedapi-go/actions/workflows/ci.yml/badge.svg)](https://github.com/xfeedapi/xfeedapi-go/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Official zero-dependency Go SDK for **[XFeedAPI](https://xfeedapi.com)** — Public X (Twitter) Data API with 1-line `twitterapi.io` drop-in compatibility, non-expiring PAYG credits ($0.060–$0.080/1K tweets, $0.010/1K followers), 50% cache-hit discounts, Fair Empty `$0` protection, and accountless x402 Base USDC pay-per-request settlement.
 
 - **Website & Dashboard:** https://xfeedapi.com
@@ -18,7 +22,7 @@ Requires Go 1.22+. Uses only the Go standard library (`net/http`, `encoding/json
 
 ## Quickstart
 
-Create an API key (`xf_...`) at https://xfeedapi.com (includes **10,000 free trial credits**, no credit card required) and set `XFEEDAPI_API_KEY`:
+Create an API key (`xf_...`) at https://xfeedapi.com (includes **5,000 free trial credits**, no credit card required) and set `XFEEDAPI_API_KEY`:
 
 ```go
 package main
