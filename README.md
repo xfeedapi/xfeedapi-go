@@ -73,6 +73,28 @@ func main() {
 }
 ```
 
+## Migrating from twitterapi.io (HTTP 410)
+
+Effective December 19, 2026, `https://api.twitterapi.io` permanently returns `HTTP 410 Gone` (`service_discontinued`).
+
+For existing Go `net/http` callers, replace only the base URL and header:
+
+```go
+baseURL := os.Getenv("TWITTER_API_BASE_URL")
+if baseURL == "" {
+	baseURL = "https://api.xfeedapi.com"
+}
+req, _ := http.NewRequestWithContext(ctx, http.MethodGet,
+	baseURL+"/twitter/user/info?userName=openai", nil)
+req.Header.Set("X-API-Key", os.Getenv("XFEEDAPI_API_KEY"))
+```
+
+Or adopt `github.com/xfeedapi/xfeedapi-go` (`go get github.com/xfeedapi/xfeedapi-go`) for zero-dependency typed responses across public read-only X endpoints.
+
+- **Scope:** 37 compatible public read-only `/twitter/*` routes across 24 actions. Write/posting, login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams require Official X API v2 or a dedicated webhook provider.
+- **Billing & Trial:** `5,000` free credits (14 days, no card), non-expiring PAYG (`$1 = 100,000 cr`, `+20%` first top-up bonus), Whop (Card/Apple Pay), Alipay (CNY), NOWPayments Crypto (`+2%`), accountless x402 Base USDC.
+- **Guide:** <https://xfeedapi.com/docs/twitterapi-io-migration>
+
 ## Authentication Options
 
 Both `Authorization: Bearer xf_...` (default) and `X-API-Key: xf_...` are supported:
