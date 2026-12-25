@@ -91,7 +91,7 @@ req.Header.Set("X-API-Key", os.Getenv("XFEEDAPI_API_KEY"))
 
 Or adopt `github.com/xfeedapi/xfeedapi-go` (`go get github.com/xfeedapi/xfeedapi-go`) for zero-dependency typed responses across public read-only X endpoints.
 
-- **Scope:** 37 compatible public read-only `/twitter/*` routes across 24 actions. Write/posting, login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams require Official X API v2 or a dedicated webhook provider.
+- **Scope & roadmap:** 37 live compatible public read-only `/twitter/*` routes across 24 actions and Hosted MCP. Managed real-time Author & Keyword Webhooks and SSE/WebSocket streams are in active V2 development (cached REST polling is live today).
 - **Billing & Trial:** `5,000` free credits (14 days, no card), non-expiring PAYG (`$1 = 100,000 cr`, `+20%` first top-up bonus), Whop (Card/Apple Pay), Alipay (CNY), NOWPayments Crypto (`+2%`), accountless x402 Base USDC.
 - **Guide:** <https://xfeedapi.com/docs/twitterapi-io-migration>
 
